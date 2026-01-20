@@ -17,6 +17,7 @@ from modules import (
     quiz_system, progress_dashboard, code_playground, upload_data,
     video_tutorials, cheatsheet, interview_prep, model_arena, nexus_tutor, prompt_lab,
     neural_viz_3d,
+    hello_world,
     # Developer Track
     ai_dev_stack, langchain_langraph, rag_tutorial, agentic_ai, mcp_tutorial, ai_testing,
     fine_tuning, ai_security, multimodal_ai, red_teaming, bias_fairness,
@@ -531,23 +532,24 @@ if st.session_state.nav_selection == "Curriculum":
     )
     # Nested Tabs for Modules
     mod_tabs = st.tabs([
-        "Fundamentals", "Data", "Supervised", "Unsupervised", "Neural Nets", 
+        "Hello, World!", "Fundamentals", "Data", "Supervised", "Unsupervised", "Neural Nets",
         "Computer Vision", "NLP", "Advanced NLP", "Time Series", "Rec Sys", "Reinforcement", "Generative AI", "Ethics"
     ])
     
-    with mod_tabs[0]: introduction.show()
-    with mod_tabs[1]: data_preprocessing.show()
-    with mod_tabs[2]: supervised_learning.show()
-    with mod_tabs[3]: unsupervised_learning.show()
-    with mod_tabs[4]: neural_networks.show()
-    with mod_tabs[5]: computer_vision.show()
-    with mod_tabs[6]: nlp_basics.show()
-    with mod_tabs[7]: advanced_nlp.show()
-    with mod_tabs[8]: time_series.show()
-    with mod_tabs[9]: recommendation_systems.show()
-    with mod_tabs[10]: reinforcement_learning.show()
-    with mod_tabs[11]: generative_ai.show()
-    with mod_tabs[12]: ai_ethics.show()
+    with mod_tabs[0]: hello_world.show()
+    with mod_tabs[1]: introduction.show()
+    with mod_tabs[2]: data_preprocessing.show()
+    with mod_tabs[3]: supervised_learning.show()
+    with mod_tabs[4]: unsupervised_learning.show()
+    with mod_tabs[5]: neural_networks.show()
+    with mod_tabs[6]: computer_vision.show()
+    with mod_tabs[7]: nlp_basics.show()
+    with mod_tabs[8]: advanced_nlp.show()
+    with mod_tabs[9]: time_series.show()
+    with mod_tabs[10]: recommendation_systems.show()
+    with mod_tabs[11]: reinforcement_learning.show()
+    with mod_tabs[12]: generative_ai.show()
+    with mod_tabs[13]: ai_ethics.show()
 
 
 # --- TAB 3: DEVELOPER TRACK ---

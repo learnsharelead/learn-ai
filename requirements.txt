@@ -60,3 +60,5 @@ pypdf
 tiktoken
 langchain-text-splitters
 gTTS
+shap
+lime

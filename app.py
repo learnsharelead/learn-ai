@@ -12,7 +12,7 @@ from utils.news_fetcher import fetch_ai_news
 from modules import (
     introduction, data_preprocessing, supervised_learning, unsupervised_learning, 
     neural_networks, nlp_basics, computer_vision, projects, generative_ai,
-    model_evaluation, ai_ethics, time_series, reinforcement_learning,
+    model_evaluation, ai_ethics, xai, time_series, reinforcement_learning,
     mlops, advanced_nlp, recommendation_systems, kaggle_guide, research_papers,
     quiz_system, progress_dashboard, code_playground, upload_data,
     video_tutorials, cheatsheet, interview_prep, model_arena, nexus_tutor, prompt_lab,
@@ -532,7 +532,7 @@ if st.session_state.nav_selection == "Curriculum":
     # Nested Tabs for Modules
     mod_tabs = st.tabs([
         "Fundamentals", "Data", "Supervised", "Unsupervised", "Neural Nets", 
-        "Computer Vision", "NLP", "Advanced NLP", "Time Series", "Rec Sys", "Reinforcement", "Generative AI", "Ethics"
+        "Computer Vision", "NLP", "Advanced NLP", "Time Series", "Rec Sys", "Reinforcement", "Generative AI", "Ethics", "XAI"
     ])
     
     with mod_tabs[0]: introduction.show()
@@ -548,6 +548,7 @@ if st.session_state.nav_selection == "Curriculum":
     with mod_tabs[10]: reinforcement_learning.show()
     with mod_tabs[11]: generative_ai.show()
     with mod_tabs[12]: ai_ethics.show()
+    with mod_tabs[13]: xai.show()
 
 
 # --- TAB 3: DEVELOPER TRACK ---

@@ -1,6 +1,7 @@
 import streamlit as st
 from dotenv import load_dotenv
 import os
+import importlib
 
 # Load environment variables (must be before other imports)
 load_dotenv()
@@ -9,20 +10,52 @@ import streamlit.components.v1 as components
 import json
 from streamlit_option_menu import option_menu
 from utils.news_fetcher import fetch_ai_news
-from modules import (
-    introduction, data_preprocessing, supervised_learning, unsupervised_learning, 
-    neural_networks, nlp_basics, computer_vision, projects, generative_ai,
-    model_evaluation, ai_ethics, time_series, reinforcement_learning,
-    mlops, advanced_nlp, recommendation_systems, kaggle_guide, research_papers,
-    quiz_system, progress_dashboard, code_playground, upload_data,
-    video_tutorials, cheatsheet, interview_prep, model_arena, nexus_tutor, prompt_lab,
-    neural_viz_3d,
+
+
+# =============================================================================
+# LAZY MODULE LOADER
+# =============================================================================
+# ⚡ Bolt Optimization: Lazy load modules to improve initial startup time.
+# Instead of importing all 50+ modules at once, we import them only when
+# the user clicks on the corresponding tab.
+MODULE_MAP = {
+    # Curriculum
+    "Fundamentals": "introduction", "Data": "data_preprocessing", "Supervised": "supervised_learning",
+    "Unsupervised": "unsupervised_learning", "Neural Nets": "neural_networks", "Computer Vision": "computer_vision",
+    "NLP": "nlp_basics", "Advanced NLP": "advanced_nlp", "Time Series": "time_series", "Rec Sys": "recommendation_systems",
+    "Reinforcement": "reinforcement_learning", "Generative AI": "generative_ai", "Ethics": "ai_ethics",
     # Developer Track
-    ai_dev_stack, langchain_langraph, rag_tutorial, agentic_ai, mcp_tutorial, ai_testing,
-    fine_tuning, ai_security, multimodal_ai, red_teaming, bias_fairness,
-    cost_optimization, observability, openai_assistants, tools_deep_dive,
-    multi_agent_systems, synthetic_data, performance_testing, ab_testing
-)
+    "🛠️ AI Stack": "ai_dev_stack", "🔗 LangChain": "langchain_langraph", "📚 RAG": "rag_tutorial",
+    "🤖 Agents": "agentic_ai", "🔌 MCP": "mcp_tutorial", "🧪 Testing": "ai_testing", "🎛️ Fine-Tuning": "fine_tuning",
+    "🔐 Security": "ai_security", "👁️ Multi-Modal": "multimodal_ai", "🔴 Red Teaming": "red_teaming",
+    "⚖️ Fairness": "bias_fairness", "💰 Cost Opt": "cost_optimization", "📊 Observability": "observability",
+    "🤖 Assistants API": "openai_assistants", "🛠️ Deep Dives": "tools_deep_dive", "👥 Multi-Agent": "multi_agent_systems",
+    "🎲 Synthetic Data": "synthetic_data", "⚡ Perf Test": "performance_testing", "📈 A/B Test": "ab_testing",
+    # Lab
+    "⚔️ Arena": "model_arena", "🧊 3D Net": "neural_viz_3d", "🧪 Prompt Lab": "prompt_lab",
+    "Playground": "code_playground", "Quiz": "quiz_system", "Upload": "upload_data", "Projects": "projects",
+    # Reference
+    "CheatSheet": "cheatsheet", "Videos": "video_tutorials", "Interviews": "interview_prep",
+    "Papers": "research_papers", "MLOps": "mlops",
+    # Dashboard
+    "Dashboard": "progress_dashboard",
+    # Sidebar Tutor - this one is special
+    "Tutor": "nexus_tutor"
+}
+
+def load_module(module_key):
+    """Dynamically imports and executes the show() function of a module."""
+    try:
+        module_name = MODULE_MAP[module_key]
+        # ⚡ Bolt Optimization: Using importlib for on-demand module loading.
+        module = importlib.import_module(f"modules.{module_name}")
+        module.show()
+    except KeyError:
+        st.error(f"Module '{module_key}' not found in MODULE_MAP.")
+    except ImportError as e:
+        st.error(f"Could not import module: {module_name}. Error: {e}")
+    except AttributeError:
+        st.error(f"Module '{module_name}' does not have a 'show()' function.")
 
 # =============================================================================
 # PAGE CONFIGURATION
@@ -424,7 +457,7 @@ selected_nav = option_menu(
 
 
 # --- SIDEBAR TUTOR ---
-nexus_tutor.show()
+load_module("Tutor")
 
 # --- HOME TAB ---
 if st.session_state.nav_selection == "Home":
@@ -530,24 +563,15 @@ if st.session_state.nav_selection == "Curriculum":
         keywords=["AI Curriculum", "Machine Learning Syllabus", "Deep Learning Modules"]
     )
     # Nested Tabs for Modules
-    mod_tabs = st.tabs([
+    tab_labels = [
         "Fundamentals", "Data", "Supervised", "Unsupervised", "Neural Nets", 
         "Computer Vision", "NLP", "Advanced NLP", "Time Series", "Rec Sys", "Reinforcement", "Generative AI", "Ethics"
-    ])
+    ]
+    mod_tabs = st.tabs(tab_labels)
     
-    with mod_tabs[0]: introduction.show()
-    with mod_tabs[1]: data_preprocessing.show()
-    with mod_tabs[2]: supervised_learning.show()
-    with mod_tabs[3]: unsupervised_learning.show()
-    with mod_tabs[4]: neural_networks.show()
-    with mod_tabs[5]: computer_vision.show()
-    with mod_tabs[6]: nlp_basics.show()
-    with mod_tabs[7]: advanced_nlp.show()
-    with mod_tabs[8]: time_series.show()
-    with mod_tabs[9]: recommendation_systems.show()
-    with mod_tabs[10]: reinforcement_learning.show()
-    with mod_tabs[11]: generative_ai.show()
-    with mod_tabs[12]: ai_ethics.show()
+    for i, tab in enumerate(mod_tabs):
+        with tab:
+            load_module(tab_labels[i])
 
 
 # --- TAB 3: DEVELOPER TRACK ---
@@ -561,31 +585,16 @@ if st.session_state.nav_selection == "Developers":
     ### 💻 Developer & Tester Track
     Build production-grade AI applications. From API calls to Agentic systems.
     """)
-    dev_tabs = st.tabs([
+    tab_labels = [
         "🛠️ AI Stack", "🔗 LangChain", "📚 RAG", "🤖 Agents", "🔌 MCP", "🧪 Testing",
         "🎛️ Fine-Tuning", "🔐 Security", "👁️ Multi-Modal", "🔴 Red Teaming", "⚖️ Fairness",
         "💰 Cost Opt", "📊 Observability", "🤖 Assistants API", "🛠️ Deep Dives",
         "👥 Multi-Agent", "🎲 Synthetic Data", "⚡ Perf Test", "📈 A/B Test"
-    ])
-    with dev_tabs[0]: ai_dev_stack.show()
-    with dev_tabs[1]: langchain_langraph.show()
-    with dev_tabs[2]: rag_tutorial.show()
-    with dev_tabs[3]: agentic_ai.show()
-    with dev_tabs[4]: mcp_tutorial.show()
-    with dev_tabs[5]: ai_testing.show()
-    with dev_tabs[6]: fine_tuning.show()
-    with dev_tabs[7]: ai_security.show()
-    with dev_tabs[8]: multimodal_ai.show()
-    with dev_tabs[9]: red_teaming.show()
-    with dev_tabs[10]: bias_fairness.show()
-    with dev_tabs[11]: cost_optimization.show()
-    with dev_tabs[12]: observability.show()
-    with dev_tabs[13]: openai_assistants.show()
-    with dev_tabs[14]: tools_deep_dive.show()
-    with dev_tabs[15]: multi_agent_systems.show()
-    with dev_tabs[16]: synthetic_data.show()
-    with dev_tabs[17]: performance_testing.show()
-    with dev_tabs[18]: ab_testing.show()
+    ]
+    dev_tabs = st.tabs(tab_labels)
+    for i, tab in enumerate(dev_tabs):
+        with tab:
+            load_module(tab_labels[i])
 
 
 # --- TAB 4: LAB ---
@@ -595,14 +604,11 @@ if st.session_state.nav_selection == "Lab":
         description="Experiment with 3D Neural Networks, LLM Prompt Engineering, and Model Arenas.",
         keywords=["AI Lab", "Neural Network Visualizer", "Prompt Engineering Tool"]
     )
-    lab_tabs = st.tabs(["⚔️ Arena", "🧊 3D Net", "🧪 Prompt Lab", "Playground", "Quiz", "Upload", "Projects"])
-    with lab_tabs[0]: model_arena.show()
-    with lab_tabs[1]: neural_viz_3d.show()
-    with lab_tabs[2]: prompt_lab.show()
-    with lab_tabs[3]: code_playground.show()
-    with lab_tabs[4]: quiz_system.show()
-    with lab_tabs[5]: upload_data.show()
-    with lab_tabs[6]: projects.show()
+    tab_labels = ["⚔️ Arena", "🧊 3D Net", "🧪 Prompt Lab", "Playground", "Quiz", "Upload", "Projects"]
+    lab_tabs = st.tabs(tab_labels)
+    for i, tab in enumerate(lab_tabs):
+        with tab:
+            load_module(tab_labels[i])
 
 
 # --- TAB 5: REFERENCE ---
@@ -612,16 +618,15 @@ if st.session_state.nav_selection == "Reference":
         description="Curated collection of AI research papers, cheat sheets, and video tutorials for Developers (LangChain, RAG) and Testers (Red Teaming, Eval).",
         keywords=["AI Cheat Sheet", "ML Papers", "AI Resources", "LLM Evaluation", "AI Red Teaming"]
     )
-    ref_tabs = st.tabs(["CheatSheet", "Videos", "Interviews", "Papers", "MLOps"])
-    with ref_tabs[0]: cheatsheet.show()
-    with ref_tabs[1]: video_tutorials.show()
-    with ref_tabs[2]: interview_prep.show()
-    with ref_tabs[3]: research_papers.show()
-    with ref_tabs[4]: mlops.show()
+    tab_labels = ["CheatSheet", "Videos", "Interviews", "Papers", "MLOps"]
+    ref_tabs = st.tabs(tab_labels)
+    for i, tab in enumerate(ref_tabs):
+        with tab:
+            load_module(tab_labels[i])
 
 # --- TAB 6: DASHBOARD ---
 if st.session_state.nav_selection == "Dashboard":
-    progress_dashboard.show()
+    load_module("Dashboard")
 
 # =============================================================================
 # GLOBAL FOOTER

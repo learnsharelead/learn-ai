@@ -9,20 +9,7 @@ import streamlit.components.v1 as components
 import json
 from streamlit_option_menu import option_menu
 from utils.news_fetcher import fetch_ai_news
-from modules import (
-    introduction, data_preprocessing, supervised_learning, unsupervised_learning, 
-    neural_networks, nlp_basics, computer_vision, projects, generative_ai,
-    model_evaluation, ai_ethics, time_series, reinforcement_learning,
-    mlops, advanced_nlp, recommendation_systems, kaggle_guide, research_papers,
-    quiz_system, progress_dashboard, code_playground, upload_data,
-    video_tutorials, cheatsheet, interview_prep, model_arena, nexus_tutor, prompt_lab,
-    neural_viz_3d,
-    # Developer Track
-    ai_dev_stack, langchain_langraph, rag_tutorial, agentic_ai, mcp_tutorial, ai_testing,
-    fine_tuning, ai_security, multimodal_ai, red_teaming, bias_fairness,
-    cost_optimization, observability, openai_assistants, tools_deep_dive,
-    multi_agent_systems, synthetic_data, performance_testing, ab_testing
-)
+# PERFORMANCE: Modules are imported lazily to improve startup time.
 
 # =============================================================================
 # PAGE CONFIGURATION
@@ -424,6 +411,7 @@ selected_nav = option_menu(
 
 
 # --- SIDEBAR TUTOR ---
+from modules import nexus_tutor
 nexus_tutor.show()
 
 # --- HOME TAB ---
@@ -535,19 +523,45 @@ if st.session_state.nav_selection == "Curriculum":
         "Computer Vision", "NLP", "Advanced NLP", "Time Series", "Rec Sys", "Reinforcement", "Generative AI", "Ethics"
     ])
     
-    with mod_tabs[0]: introduction.show()
-    with mod_tabs[1]: data_preprocessing.show()
-    with mod_tabs[2]: supervised_learning.show()
-    with mod_tabs[3]: unsupervised_learning.show()
-    with mod_tabs[4]: neural_networks.show()
-    with mod_tabs[5]: computer_vision.show()
-    with mod_tabs[6]: nlp_basics.show()
-    with mod_tabs[7]: advanced_nlp.show()
-    with mod_tabs[8]: time_series.show()
-    with mod_tabs[9]: recommendation_systems.show()
-    with mod_tabs[10]: reinforcement_learning.show()
-    with mod_tabs[11]: generative_ai.show()
-    with mod_tabs[12]: ai_ethics.show()
+    with mod_tabs[0]:
+        from modules import introduction
+        introduction.show()
+    with mod_tabs[1]:
+        from modules import data_preprocessing
+        data_preprocessing.show()
+    with mod_tabs[2]:
+        from modules import supervised_learning
+        supervised_learning.show()
+    with mod_tabs[3]:
+        from modules import unsupervised_learning
+        unsupervised_learning.show()
+    with mod_tabs[4]:
+        from modules import neural_networks
+        neural_networks.show()
+    with mod_tabs[5]:
+        from modules import computer_vision
+        computer_vision.show()
+    with mod_tabs[6]:
+        from modules import nlp_basics
+        nlp_basics.show()
+    with mod_tabs[7]:
+        from modules import advanced_nlp
+        advanced_nlp.show()
+    with mod_tabs[8]:
+        from modules import time_series
+        time_series.show()
+    with mod_tabs[9]:
+        from modules import recommendation_systems
+        recommendation_systems.show()
+    with mod_tabs[10]:
+        from modules import reinforcement_learning
+        reinforcement_learning.show()
+    with mod_tabs[11]:
+        from modules import generative_ai
+        generative_ai.show()
+    with mod_tabs[12]:
+        from modules import ai_ethics
+        ai_ethics.show()
 
 
 # --- TAB 3: DEVELOPER TRACK ---
@@ -567,25 +581,63 @@ if st.session_state.nav_selection == "Developers":
         "💰 Cost Opt", "📊 Observability", "🤖 Assistants API", "🛠️ Deep Dives",
         "👥 Multi-Agent", "🎲 Synthetic Data", "⚡ Perf Test", "📈 A/B Test"
     ])
-    with dev_tabs[0]: ai_dev_stack.show()
-    with dev_tabs[1]: langchain_langraph.show()
-    with dev_tabs[2]: rag_tutorial.show()
-    with dev_tabs[3]: agentic_ai.show()
-    with dev_tabs[4]: mcp_tutorial.show()
-    with dev_tabs[5]: ai_testing.show()
-    with dev_tabs[6]: fine_tuning.show()
-    with dev_tabs[7]: ai_security.show()
-    with dev_tabs[8]: multimodal_ai.show()
-    with dev_tabs[9]: red_teaming.show()
-    with dev_tabs[10]: bias_fairness.show()
-    with dev_tabs[11]: cost_optimization.show()
-    with dev_tabs[12]: observability.show()
-    with dev_tabs[13]: openai_assistants.show()
-    with dev_tabs[14]: tools_deep_dive.show()
-    with dev_tabs[15]: multi_agent_systems.show()
-    with dev_tabs[16]: synthetic_data.show()
-    with dev_tabs[17]: performance_testing.show()
-    with dev_tabs[18]: ab_testing.show()
+    with dev_tabs[0]:
+        from modules import ai_dev_stack
+        ai_dev_stack.show()
+    with dev_tabs[1]:
+        from modules import langchain_langraph
+        langchain_langraph.show()
+    with dev_tabs[2]:
+        from modules import rag_tutorial
+        rag_tutorial.show()
+    with dev_tabs[3]:
+        from modules import agentic_ai
+        agentic_ai.show()
+    with dev_tabs[4]:
+        from modules import mcp_tutorial
+        mcp_tutorial.show()
+    with dev_tabs[5]:
+        from modules import ai_testing
+        ai_testing.show()
+    with dev_tabs[6]:
+        from modules import fine_tuning
+        fine_tuning.show()
+    with dev_tabs[7]:
+        from modules import ai_security
+        ai_security.show()
+    with dev_tabs[8]:
+        from modules import multimodal_ai
+        multimodal_ai.show()
+    with dev_tabs[9]:
+        from modules import red_teaming
+        red_teaming.show()
+    with dev_tabs[10]:
+        from modules import bias_fairness
+        bias_fairness.show()
+    with dev_tabs[11]:
+        from modules import cost_optimization
+        cost_optimization.show()
+    with dev_tabs[12]:
+        from modules import observability
+        observability.show()
+    with dev_tabs[13]:
+        from modules import openai_assistants
+        openai_assistants.show()
+    with dev_tabs[14]:
+        from modules import tools_deep_dive
+        tools_deep_dive.show()
+    with dev_tabs[15]:
+        from modules import multi_agent_systems
+        multi_agent_systems.show()
+    with dev_tabs[16]:
+        from modules import synthetic_data
+        synthetic_data.show()
+    with dev_tabs[17]:
+        from modules import performance_testing
+        performance_testing.show()
+    with dev_tabs[18]:
+        from modules import ab_testing
+        ab_testing.show()
 
 
 # --- TAB 4: LAB ---
@@ -596,13 +648,27 @@ if st.session_state.nav_selection == "Lab":
         keywords=["AI Lab", "Neural Network Visualizer", "Prompt Engineering Tool"]
     )
     lab_tabs = st.tabs(["⚔️ Arena", "🧊 3D Net", "🧪 Prompt Lab", "Playground", "Quiz", "Upload", "Projects"])
-    with lab_tabs[0]: model_arena.show()
-    with lab_tabs[1]: neural_viz_3d.show()
-    with lab_tabs[2]: prompt_lab.show()
-    with lab_tabs[3]: code_playground.show()
-    with lab_tabs[4]: quiz_system.show()
-    with lab_tabs[5]: upload_data.show()
-    with lab_tabs[6]: projects.show()
+    with lab_tabs[0]:
+        from modules import model_arena
+        model_arena.show()
+    with lab_tabs[1]:
+        from modules import neural_viz_3d
+        neural_viz_3d.show()
+    with lab_tabs[2]:
+        from modules import prompt_lab
+        prompt_lab.show()
+    with lab_tabs[3]:
+        from modules import code_playground
+        code_playground.show()
+    with lab_tabs[4]:
+        from modules import quiz_system
+        quiz_system.show()
+    with lab_tabs[5]:
+        from modules import upload_data
+        upload_data.show()
+    with lab_tabs[6]:
+        from modules import projects
+        projects.show()
 
 
 # --- TAB 5: REFERENCE ---
@@ -613,14 +679,25 @@ if st.session_state.nav_selection == "Reference":
         keywords=["AI Cheat Sheet", "ML Papers", "AI Resources", "LLM Evaluation", "AI Red Teaming"]
     )
     ref_tabs = st.tabs(["CheatSheet", "Videos", "Interviews", "Papers", "MLOps"])
-    with ref_tabs[0]: cheatsheet.show()
-    with ref_tabs[1]: video_tutorials.show()
-    with ref_tabs[2]: interview_prep.show()
-    with ref_tabs[3]: research_papers.show()
-    with ref_tabs[4]: mlops.show()
+    with ref_tabs[0]:
+        from modules import cheatsheet
+        cheatsheet.show()
+    with ref_tabs[1]:
+        from modules import video_tutorials
+        video_tutorials.show()
+    with ref_tabs[2]:
+        from modules import interview_prep
+        interview_prep.show()
+    with ref_tabs[3]:
+        from modules import research_papers
+        research_papers.show()
+    with ref_tabs[4]:
+        from modules import mlops
+        mlops.show()
 
 # --- TAB 6: DASHBOARD ---
 if st.session_state.nav_selection == "Dashboard":
+    from modules import progress_dashboard
     progress_dashboard.show()
 
 # =============================================================================

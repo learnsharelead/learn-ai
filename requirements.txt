@@ -45,6 +45,7 @@ locust
 fairlearn
 
 # Deep Learning (Optional - Heavy)
+tensorflow
 # torch
 # transformers
 # peft

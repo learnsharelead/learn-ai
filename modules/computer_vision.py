@@ -3,6 +3,8 @@ import numpy as np
 import plotly.express as px
 from PIL import Image
 import io
+import tensorflow as tf
+from tensorflow.keras.applications.mobilenet_v2 import MobileNetV2, preprocess_input, decode_predictions
 
 def show():
     st.title("👁️ Computer Vision & Deep Learning")
@@ -137,11 +139,30 @@ def show():
         Upload an image and watch a **pre-trained MobileNetV2** model classify it in real-time.
         This model was trained on **ImageNet** (1.4M images, 1000 categories).
         """)
-        
+
+        # Helper function to load the model and cache it
+        @st.cache_resource
+        def load_model():
+            model = MobileNetV2(weights='imagenet')
+            return model
+
+        # Helper function to make predictions
+        def predict(image, model):
+            # Preprocess the image
+            img = image.resize((224, 224))
+            img_array = tf.keras.preprocessing.image.img_to_array(img)
+            img_array = np.expand_dims(img_array, axis=0)
+            processed_img = preprocess_input(img_array)
+
+            # Make predictions
+            predictions = model.predict(processed_img)
+            decoded_predictions = decode_predictions(predictions, top=5)[0]
+            return decoded_predictions
+
         uploaded_file = st.file_uploader("Upload an image (JPG, PNG)", type=['jpg', 'jpeg', 'png'])
         
         if uploaded_file:
-            image = Image.open(uploaded_file)
+            image = Image.open(uploaded_file).convert('RGB')
             
             col1, col2 = st.columns([1, 1])
             
@@ -150,22 +171,15 @@ def show():
             
             with col2:
                 st.subheader("🤖 AI Prediction")
+                with st.spinner("Classifying..."):
+                    model = load_model()
+                    predictions = predict(image, model)
                 
-                # Simulate classification (in production, use TensorFlow/PyTorch)
-                st.info("⚠️ **Demo Mode**: Using simulated predictions. In production, this would use TensorFlow.js or a backend API.")
+                for i, (imagenet_id, label, score) in enumerate(predictions):
+                    st.progress(float(score), text=f"{label.replace('_', ' ').title()}: {score:.1%}")
                 
-                # Mock predictions
-                predictions = [
-                    ("Golden Retriever", 0.87),
-                    ("Labrador", 0.09),
-                    ("Beagle", 0.03),
-                    ("Poodle", 0.01)
-                ]
-                
-                for label, conf in predictions:
-                    st.progress(conf, text=f"{label}: {conf:.1%}")
-                
-                st.success(f"**Top Prediction**: {predictions[0][0]} ({predictions[0][1]:.1%} confidence)")
+                top_prediction = predictions[0]
+                st.success(f"**Top Prediction**: {top_prediction[1].replace('_', ' ').title()} ({top_prediction[2]:.1%} confidence)")
         
         else:
             st.info("👆 Upload an image to see the classifier in action!")

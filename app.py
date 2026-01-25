@@ -9,20 +9,64 @@ import streamlit.components.v1 as components
 import json
 from streamlit_option_menu import option_menu
 from utils.news_fetcher import fetch_ai_news
-from modules import (
-    introduction, data_preprocessing, supervised_learning, unsupervised_learning, 
-    neural_networks, nlp_basics, computer_vision, projects, generative_ai,
-    model_evaluation, ai_ethics, time_series, reinforcement_learning,
-    mlops, advanced_nlp, recommendation_systems, kaggle_guide, research_papers,
-    quiz_system, progress_dashboard, code_playground, upload_data,
-    video_tutorials, cheatsheet, interview_prep, model_arena, nexus_tutor, prompt_lab,
-    neural_viz_3d,
-    # Developer Track
-    ai_dev_stack, langchain_langraph, rag_tutorial, agentic_ai, mcp_tutorial, ai_testing,
-    fine_tuning, ai_security, multimodal_ai, red_teaming, bias_fairness,
-    cost_optimization, observability, openai_assistants, tools_deep_dive,
-    multi_agent_systems, synthetic_data, performance_testing, ab_testing
-)
+
+# ⚡ Bolt Optimization: Lazy Loading
+# To improve startup performance, we are deferring the import of all Streamlit modules.
+# Each module is wrapped in a `lazy_load` proxy that will only trigger the actual
+# import when an attribute of the module is accessed for the first time.
+# This reduces the initial memory footprint and makes the app feel faster.
+from utils import lazy_load
+
+introduction = lazy_load("modules.introduction")
+data_preprocessing = lazy_load("modules.data_preprocessing")
+supervised_learning = lazy_load("modules.supervised_learning")
+unsupervised_learning = lazy_load("modules.unsupervised_learning")
+neural_networks = lazy_load("modules.neural_networks")
+nlp_basics = lazy_load("modules.nlp_basics")
+computer_vision = lazy_load("modules.computer_vision")
+projects = lazy_load("modules.projects")
+generative_ai = lazy_load("modules.generative_ai")
+model_evaluation = lazy_load("modules.model_evaluation")
+ai_ethics = lazy_load("modules.ai_ethics")
+time_series = lazy_load("modules.time_series")
+reinforcement_learning = lazy_load("modules.reinforcement_learning")
+mlops = lazy_load("modules.mlops")
+advanced_nlp = lazy_load("modules.advanced_nlp")
+recommendation_systems = lazy_load("modules.recommendation_systems")
+kaggle_guide = lazy_load("modules.kaggle_guide")
+research_papers = lazy_load("modules.research_papers")
+quiz_system = lazy_load("modules.quiz_system")
+progress_dashboard = lazy_load("modules.progress_dashboard")
+code_playground = lazy_load("modules.code_playground")
+upload_data = lazy_load("modules.upload_data")
+video_tutorials = lazy_load("modules.video_tutorials")
+cheatsheet = lazy_load("modules.cheatsheet")
+interview_prep = lazy_load("modules.interview_prep")
+model_arena = lazy_load("modules.model_arena")
+nexus_tutor = lazy_load("modules.nexus_tutor")
+prompt_lab = lazy_load("modules.prompt_lab")
+neural_viz_3d = lazy_load("modules.neural_viz_3d")
+
+# Developer Track
+ai_dev_stack = lazy_load("modules.ai_dev_stack")
+langchain_langraph = lazy_load("modules.langchain_langraph")
+rag_tutorial = lazy_load("modules.rag_tutorial")
+agentic_ai = lazy_load("modules.agentic_ai")
+mcp_tutorial = lazy_load("modules.mcp_tutorial")
+ai_testing = lazy_load("modules.ai_testing")
+fine_tuning = lazy_load("modules.fine_tuning")
+ai_security = lazy_load("modules.ai_security")
+multimodal_ai = lazy_load("modules.multimodal_ai")
+red_teaming = lazy_load("modules.red_teaming")
+bias_fairness = lazy_load("modules.bias_fairness")
+cost_optimization = lazy_load("modules.cost_optimization")
+observability = lazy_load("modules.observability")
+openai_assistants = lazy_load("modules.openai_assistants")
+tools_deep_dive = lazy_load("modules.tools_deep_dive")
+multi_agent_systems = lazy_load("modules.multi_agent_systems")
+synthetic_data = lazy_load("modules.synthetic_data")
+performance_testing = lazy_load("modules.performance_testing")
+ab_testing = lazy_load("modules.ab_testing")
 
 # =============================================================================
 # PAGE CONFIGURATION

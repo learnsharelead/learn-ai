@@ -9,20 +9,59 @@ import streamlit.components.v1 as components
 import json
 from streamlit_option_menu import option_menu
 from utils.news_fetcher import fetch_ai_news
-from modules import (
-    introduction, data_preprocessing, supervised_learning, unsupervised_learning, 
-    neural_networks, nlp_basics, computer_vision, projects, generative_ai,
-    model_evaluation, ai_ethics, time_series, reinforcement_learning,
-    mlops, advanced_nlp, recommendation_systems, kaggle_guide, research_papers,
-    quiz_system, progress_dashboard, code_playground, upload_data,
-    video_tutorials, cheatsheet, interview_prep, model_arena, nexus_tutor, prompt_lab,
-    neural_viz_3d,
-    # Developer Track
-    ai_dev_stack, langchain_langraph, rag_tutorial, agentic_ai, mcp_tutorial, ai_testing,
-    fine_tuning, ai_security, multimodal_ai, red_teaming, bias_fairness,
-    cost_optimization, observability, openai_assistants, tools_deep_dive,
-    multi_agent_systems, synthetic_data, performance_testing, ab_testing
-)
+from utils import LazyLoader
+
+# Lazily load all modules to improve startup time
+introduction = LazyLoader("modules.introduction")
+data_preprocessing = LazyLoader("modules.data_preprocessing")
+supervised_learning = LazyLoader("modules.supervised_learning")
+unsupervised_learning = LazyLoader("modules.unsupervised_learning")
+neural_networks = LazyLoader("modules.neural_networks")
+nlp_basics = LazyLoader("modules.nlp_basics")
+computer_vision = LazyLoader("modules.computer_vision")
+projects = LazyLoader("modules.projects")
+generative_ai = LazyLoader("modules.generative_ai")
+model_evaluation = LazyLoader("modules.model_evaluation")
+ai_ethics = LazyLoader("modules.ai_ethics")
+time_series = LazyLoader("modules.time_series")
+reinforcement_learning = LazyLoader("modules.reinforcement_learning")
+mlops = LazyLoader("modules.mlops")
+advanced_nlp = LazyLoader("modules.advanced_nlp")
+recommendation_systems = LazyLoader("modules.recommendation_systems")
+kaggle_guide = LazyLoader("modules.kaggle_guide")
+research_papers = LazyLoader("modules.research_papers")
+quiz_system = LazyLoader("modules.quiz_system")
+progress_dashboard = LazyLoader("modules.progress_dashboard")
+code_playground = LazyLoader("modules.code_playground")
+upload_data = LazyLoader("modules.upload_data")
+video_tutorials = LazyLoader("modules.video_tutorials")
+cheatsheet = LazyLoader("modules.cheatsheet")
+interview_prep = LazyLoader("modules.interview_prep")
+model_arena = LazyLoader("modules.model_arena")
+nexus_tutor = LazyLoader("modules.nexus_tutor")
+prompt_lab = LazyLoader("modules.prompt_lab")
+neural_viz_3d = LazyLoader("modules.neural_viz_3d")
+
+# Developer Track
+ai_dev_stack = LazyLoader("modules.ai_dev_stack")
+langchain_langraph = LazyLoader("modules.langchain_langraph")
+rag_tutorial = LazyLoader("modules.rag_tutorial")
+agentic_ai = LazyLoader("modules.agentic_ai")
+mcp_tutorial = LazyLoader("modules.mcp_tutorial")
+ai_testing = LazyLoader("modules.ai_testing")
+fine_tuning = LazyLoader("modules.fine_tuning")
+ai_security = LazyLoader("modules.ai_security")
+multimodal_ai = LazyLoader("modules.multimodal_ai")
+red_teaming = LazyLoader("modules.red_teaming")
+bias_fairness = LazyLoader("modules.bias_fairness")
+cost_optimization = LazyLoader("modules.cost_optimization")
+observability = LazyLoader("modules.observability")
+openai_assistants = LazyLoader("modules.openai_assistants")
+tools_deep_dive = LazyLoader("modules.tools_deep_dive")
+multi_agent_systems = LazyLoader("modules.multi_agent_systems")
+synthetic_data = LazyLoader("modules.synthetic_data")
+performance_testing = LazyLoader("modules.performance_testing")
+ab_testing = LazyLoader("modules.ab_testing")
 
 # =============================================================================
 # PAGE CONFIGURATION

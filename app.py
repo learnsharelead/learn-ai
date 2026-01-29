@@ -9,20 +9,74 @@ import streamlit.components.v1 as components
 import json
 from streamlit_option_menu import option_menu
 from utils.news_fetcher import fetch_ai_news
-from modules import (
-    introduction, data_preprocessing, supervised_learning, unsupervised_learning, 
-    neural_networks, nlp_basics, computer_vision, projects, generative_ai,
-    model_evaluation, ai_ethics, time_series, reinforcement_learning,
-    mlops, advanced_nlp, recommendation_systems, kaggle_guide, research_papers,
-    quiz_system, progress_dashboard, code_playground, upload_data,
-    video_tutorials, cheatsheet, interview_prep, model_arena, nexus_tutor, prompt_lab,
-    neural_viz_3d,
+from utils.lazy_loader import LazyLoader
+
+# =============================================================================
+# LAZY LOAD MODULES
+# =============================================================================
+# Create a mapping of module names to their lazy loaders.
+# This avoids importing all modules at startup, improving performance.
+MODULES = {
+    # Curriculum
+    "introduction": LazyLoader("modules.introduction"),
+    "data_preprocessing": LazyLoader("modules.data_preprocessing"),
+    "supervised_learning": LazyLoader("modules.supervised_learning"),
+    "unsupervised_learning": LazyLoader("modules.unsupervised_learning"),
+    "neural_networks": LazyLoader("modules.neural_networks"),
+    "nlp_basics": LazyLoader("modules.nlp_basics"),
+    "computer_vision": LazyLoader("modules.computer_vision"),
+    "projects": LazyLoader("modules.projects"),
+    "generative_ai": LazyLoader("modules.generative_ai"),
+    "model_evaluation": LazyLoader("modules.model_evaluation"),
+    "ai_ethics": LazyLoader("modules.ai_ethics"),
+    "time_series": LazyLoader("modules.time_series"),
+    "reinforcement_learning": LazyLoader("modules.reinforcement_learning"),
+    "mlops": LazyLoader("modules.mlops"),
+    "advanced_nlp": LazyLoader("modules.advanced_nlp"),
+    "recommendation_systems": LazyLoader("modules.recommendation_systems"),
+    "kaggle_guide": LazyLoader("modules.kaggle_guide"),
+    "research_papers": LazyLoader("modules.research_papers"),
+    "quiz_system": LazyLoader("modules.quiz_system"),
+    "progress_dashboard": LazyLoader("modules.progress_dashboard"),
+    "code_playground": LazyLoader("modules.code_playground"),
+    "upload_data": LazyLoader("modules.upload_data"),
+    "video_tutorials": LazyLoader("modules.video_tutorials"),
+    "cheatsheet": LazyLoader("modules.cheatsheet"),
+    "interview_prep": LazyLoader("modules.interview_prep"),
+    "model_arena": LazyLoader("modules.model_arena"),
+    "nexus_tutor": LazyLoader("modules.nexus_tutor"),
+    "prompt_lab": LazyLoader("modules.prompt_lab"),
+    "neural_viz_3d": LazyLoader("modules.neural_viz_3d"),
+
     # Developer Track
-    ai_dev_stack, langchain_langraph, rag_tutorial, agentic_ai, mcp_tutorial, ai_testing,
-    fine_tuning, ai_security, multimodal_ai, red_teaming, bias_fairness,
-    cost_optimization, observability, openai_assistants, tools_deep_dive,
-    multi_agent_systems, synthetic_data, performance_testing, ab_testing
-)
+    "ai_dev_stack": LazyLoader("modules.ai_dev_stack"),
+    "langchain_langraph": LazyLoader("modules.langchain_langraph"),
+    "rag_tutorial": LazyLoader("modules.rag_tutorial"),
+    "agentic_ai": LazyLoader("modules.agentic_ai"),
+    "mcp_tutorial": LazyLoader("modules.mcp_tutorial"),
+    "ai_testing": LazyLoader("modules.ai_testing"),
+    "fine_tuning": LazyLoader("modules.fine_tuning"),
+    "ai_security": LazyLoader("modules.ai_security"),
+    "multimodal_ai": LazyLoader("modules.multimodal_ai"),
+    "red_teaming": LazyLoader("modules.red_teaming"),
+    "bias_fairness": LazyLoader("modules.bias_fairness"),
+    "cost_optimization": LazyLoader("modules.cost_optimization"),
+    "observability": LazyLoader("modules.observability"),
+    "openai_assistants": LazyLoader("modules.openai_assistants"),
+    "tools_deep_dive": LazyLoader("modules.tools_deep_dive"),
+    "multi_agent_systems": LazyLoader("modules.multi_agent_systems"),
+    "synthetic_data": LazyLoader("modules.synthetic_data"),
+    "performance_testing": LazyLoader("modules.performance_testing"),
+    "ab_testing": LazyLoader("modules.ab_testing"),
+}
+
+# Helper to call show() on a module
+def show_module(name):
+    """Retrieves and calls the show() function of a lazily-loaded module."""
+    if name in MODULES:
+        MODULES[name].show()
+    else:
+        st.error(f"Module '{name}' not found.")
 
 # =============================================================================
 # PAGE CONFIGURATION
@@ -424,7 +478,7 @@ selected_nav = option_menu(
 
 
 # --- SIDEBAR TUTOR ---
-nexus_tutor.show()
+show_module("nexus_tutor")
 
 # --- HOME TAB ---
 if st.session_state.nav_selection == "Home":
@@ -535,19 +589,19 @@ if st.session_state.nav_selection == "Curriculum":
         "Computer Vision", "NLP", "Advanced NLP", "Time Series", "Rec Sys", "Reinforcement", "Generative AI", "Ethics"
     ])
     
-    with mod_tabs[0]: introduction.show()
-    with mod_tabs[1]: data_preprocessing.show()
-    with mod_tabs[2]: supervised_learning.show()
-    with mod_tabs[3]: unsupervised_learning.show()
-    with mod_tabs[4]: neural_networks.show()
-    with mod_tabs[5]: computer_vision.show()
-    with mod_tabs[6]: nlp_basics.show()
-    with mod_tabs[7]: advanced_nlp.show()
-    with mod_tabs[8]: time_series.show()
-    with mod_tabs[9]: recommendation_systems.show()
-    with mod_tabs[10]: reinforcement_learning.show()
-    with mod_tabs[11]: generative_ai.show()
-    with mod_tabs[12]: ai_ethics.show()
+    with mod_tabs[0]: show_module("introduction")
+    with mod_tabs[1]: show_module("data_preprocessing")
+    with mod_tabs[2]: show_module("supervised_learning")
+    with mod_tabs[3]: show_module("unsupervised_learning")
+    with mod_tabs[4]: show_module("neural_networks")
+    with mod_tabs[5]: show_module("computer_vision")
+    with mod_tabs[6]: show_module("nlp_basics")
+    with mod_tabs[7]: show_module("advanced_nlp")
+    with mod_tabs[8]: show_module("time_series")
+    with mod_tabs[9]: show_module("recommendation_systems")
+    with mod_tabs[10]: show_module("reinforcement_learning")
+    with mod_tabs[11]: show_module("generative_ai")
+    with mod_tabs[12]: show_module("ai_ethics")
 
 
 # --- TAB 3: DEVELOPER TRACK ---
@@ -567,25 +621,25 @@ if st.session_state.nav_selection == "Developers":
         "💰 Cost Opt", "📊 Observability", "🤖 Assistants API", "🛠️ Deep Dives",
         "👥 Multi-Agent", "🎲 Synthetic Data", "⚡ Perf Test", "📈 A/B Test"
     ])
-    with dev_tabs[0]: ai_dev_stack.show()
-    with dev_tabs[1]: langchain_langraph.show()
-    with dev_tabs[2]: rag_tutorial.show()
-    with dev_tabs[3]: agentic_ai.show()
-    with dev_tabs[4]: mcp_tutorial.show()
-    with dev_tabs[5]: ai_testing.show()
-    with dev_tabs[6]: fine_tuning.show()
-    with dev_tabs[7]: ai_security.show()
-    with dev_tabs[8]: multimodal_ai.show()
-    with dev_tabs[9]: red_teaming.show()
-    with dev_tabs[10]: bias_fairness.show()
-    with dev_tabs[11]: cost_optimization.show()
-    with dev_tabs[12]: observability.show()
-    with dev_tabs[13]: openai_assistants.show()
-    with dev_tabs[14]: tools_deep_dive.show()
-    with dev_tabs[15]: multi_agent_systems.show()
-    with dev_tabs[16]: synthetic_data.show()
-    with dev_tabs[17]: performance_testing.show()
-    with dev_tabs[18]: ab_testing.show()
+    with dev_tabs[0]: show_module("ai_dev_stack")
+    with dev_tabs[1]: show_module("langchain_langraph")
+    with dev_tabs[2]: show_module("rag_tutorial")
+    with dev_tabs[3]: show_module("agentic_ai")
+    with dev_tabs[4]: show_module("mcp_tutorial")
+    with dev_tabs[5]: show_module("ai_testing")
+    with dev_tabs[6]: show_module("fine_tuning")
+    with dev_tabs[7]: show_module("ai_security")
+    with dev_tabs[8]: show_module("multimodal_ai")
+    with dev_tabs[9]: show_module("red_teaming")
+    with dev_tabs[10]: show_module("bias_fairness")
+    with dev_tabs[11]: show_module("cost_optimization")
+    with dev_tabs[12]: show_module("observability")
+    with dev_tabs[13]: show_module("openai_assistants")
+    with dev_tabs[14]: show_module("tools_deep_dive")
+    with dev_tabs[15]: show_module("multi_agent_systems")
+    with dev_tabs[16]: show_module("synthetic_data")
+    with dev_tabs[17]: show_module("performance_testing")
+    with dev_tabs[18]: show_module("ab_testing")
 
 
 # --- TAB 4: LAB ---
@@ -596,13 +650,13 @@ if st.session_state.nav_selection == "Lab":
         keywords=["AI Lab", "Neural Network Visualizer", "Prompt Engineering Tool"]
     )
     lab_tabs = st.tabs(["⚔️ Arena", "🧊 3D Net", "🧪 Prompt Lab", "Playground", "Quiz", "Upload", "Projects"])
-    with lab_tabs[0]: model_arena.show()
-    with lab_tabs[1]: neural_viz_3d.show()
-    with lab_tabs[2]: prompt_lab.show()
-    with lab_tabs[3]: code_playground.show()
-    with lab_tabs[4]: quiz_system.show()
-    with lab_tabs[5]: upload_data.show()
-    with lab_tabs[6]: projects.show()
+    with lab_tabs[0]: show_module("model_arena")
+    with lab_tabs[1]: show_module("neural_viz_3d")
+    with lab_tabs[2]: show_module("prompt_lab")
+    with lab_tabs[3]: show_module("code_playground")
+    with lab_tabs[4]: show_module("quiz_system")
+    with lab_tabs[5]: show_module("upload_data")
+    with lab_tabs[6]: show_module("projects")
 
 
 # --- TAB 5: REFERENCE ---
@@ -613,15 +667,15 @@ if st.session_state.nav_selection == "Reference":
         keywords=["AI Cheat Sheet", "ML Papers", "AI Resources", "LLM Evaluation", "AI Red Teaming"]
     )
     ref_tabs = st.tabs(["CheatSheet", "Videos", "Interviews", "Papers", "MLOps"])
-    with ref_tabs[0]: cheatsheet.show()
-    with ref_tabs[1]: video_tutorials.show()
-    with ref_tabs[2]: interview_prep.show()
-    with ref_tabs[3]: research_papers.show()
-    with ref_tabs[4]: mlops.show()
+    with ref_tabs[0]: show_module("cheatsheet")
+    with ref_tabs[1]: show_module("video_tutorials")
+    with ref_tabs[2]: show_module("interview_prep")
+    with ref_tabs[3]: show_module("research_papers")
+    with ref_tabs[4]: show_module("mlops")
 
 # --- TAB 6: DASHBOARD ---
 if st.session_state.nav_selection == "Dashboard":
-    progress_dashboard.show()
+    show_module("progress_dashboard")
 
 # =============================================================================
 # GLOBAL FOOTER

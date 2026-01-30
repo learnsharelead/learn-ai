@@ -1,34 +1,59 @@
-# AI Tutorial System Modules
+from utils.lazy_loader import LazyLoader
 
 # Core Learning Modules
-from . import introduction
-from . import data_preprocessing
-from . import supervised_learning
-from . import unsupervised_learning
-from . import neural_networks
-from . import computer_vision
-from . import nlp_basics
-from . import projects
-from . import generative_ai
-from . import model_evaluation
-from . import ai_ethics
-from . import time_series
-from . import reinforcement_learning
+introduction = LazyLoader('modules.introduction')
+data_preprocessing = LazyLoader('modules.data_preprocessing')
+supervised_learning = LazyLoader('modules.supervised_learning')
+unsupervised_learning = LazyLoader('modules.unsupervised_learning')
+neural_networks = LazyLoader('modules.neural_networks')
+computer_vision = LazyLoader('modules.computer_vision')
+nlp_basics = LazyLoader('modules.nlp_basics')
+projects = LazyLoader('modules.projects')
+generative_ai = LazyLoader('modules.generative_ai')
+model_evaluation = LazyLoader('modules.model_evaluation')
+ai_ethics = LazyLoader('modules.ai_ethics')
+time_series = LazyLoader('modules.time_series')
+reinforcement_learning = LazyLoader('modules.reinforcement_learning')
 
-# New Advanced Modules
-from . import mlops
-from . import advanced_nlp
-from . import recommendation_systems
-from . import kaggle_guide
-from . import research_papers
+# Advanced Modules
+mlops = LazyLoader('modules.mlops')
+advanced_nlp = LazyLoader('modules.advanced_nlp')
+recommendation_systems = LazyLoader('modules.recommendation_systems')
+kaggle_guide = LazyLoader('modules.kaggle_guide')
+research_papers = LazyLoader('modules.research_papers')
 
 # Interactive Tools
-from . import quiz_system
-from . import progress_dashboard
-from . import code_playground
-from . import upload_data
+quiz_system = LazyLoader('modules.quiz_system')
+progress_dashboard = LazyLoader('modules.progress_dashboard')
+code_playground = LazyLoader('modules.code_playground')
+upload_data = LazyLoader('modules.upload_data')
 
 # Resources
-from . import video_tutorials
-from . import cheatsheet
-from . import interview_prep
+video_tutorials = LazyLoader('modules.video_tutorials')
+cheatsheet = LazyLoader('modules.cheatsheet')
+interview_prep = LazyLoader('modules.interview_prep')
+
+# Developer & Testing Track (New)
+ab_testing = LazyLoader('modules.ab_testing')
+agentic_ai = LazyLoader('modules.agentic_ai')
+ai_dev_stack = LazyLoader('modules.ai_dev_stack')
+ai_security = LazyLoader('modules.ai_security')
+ai_testing = LazyLoader('modules.ai_testing')
+bias_fairness = LazyLoader('modules.bias_fairness')
+cost_optimization = LazyLoader('modules.cost_optimization')
+fine_tuning = LazyLoader('modules.fine_tuning')
+langchain_langraph = LazyLoader('modules.langchain_langraph')
+mcp_tutorial = LazyLoader('modules.mcp_tutorial')
+model_arena = LazyLoader('modules.model_arena')
+multi_agent_systems = LazyLoader('modules.multi_agent_systems')
+multimodal_ai = LazyLoader('modules.multimodal_ai')
+neural_viz_3d = LazyLoader('modules.neural_viz_3d')
+nexus_tutor = LazyLoader('modules.nexus_tutor')
+observability = LazyLoader('modules.observability')
+openai_assistants = LazyLoader('modules.openai_assistants')
+performance_testing = LazyLoader('modules.performance_testing')
+prompt_lab = LazyLoader('modules.prompt_lab')
+rag_tutorial = LazyLoader('modules.rag_tutorial')
+red_teaming = LazyLoader('modules.red_teaming')
+synthetic_data = LazyLoader('modules.synthetic_data')
+tools_deep_dive = LazyLoader('modules.tools_deep_dive')

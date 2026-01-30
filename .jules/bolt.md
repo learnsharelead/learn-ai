@@ -1,0 +1,3 @@
+## 2026-01-30 - [Lazy Loading for Streamlit Startup]
+**Learning:** Eagerly importing a large number of modules (50+) with heavy AI dependencies (pytorch, sklearn, etc.) can cause significant startup delays (~12s) in Streamlit applications. While PEP 562 (`__getattr__`) is the modern standard for lazy loading, using a proxy `LazyLoader` class in `__init__.py` is more effective when modules are explicitly named in `from package import module` statements at the top level of the application.
+**Action:** Use a thread-safe `LazyLoader` proxy in the package's `__init__.py` to defer heavy imports until an attribute (like `show()`) is actually accessed.
